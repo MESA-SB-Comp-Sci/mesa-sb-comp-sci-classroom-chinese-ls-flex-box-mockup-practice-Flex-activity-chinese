@@ -1,0 +1,269 @@
+/* ================================================================
+   Lens & Light — 摄影博客
+   style.css — 引导版
+
+   找到每一个 ??? 并用正确的值替换它。
+   使用速查表和设计稿来帮助你。
+   每次修改后用 Ctrl + S 保存。
+================================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* ----------------------------------------------------------------
+   BODY — 页面主体
+   让整个页面从上到下堆叠。
+   这里不需要修改任何内容。
+
+   有趣的惊喜：把 flex-direction 从 column 改为 column-reverse 看看会发生什么
+---------------------------------------------------------------- */
+
+.body {
+  font-family: Arial, sans-serif;
+  background-color: #f1efe8;
+  display: flex;
+  flex-direction: column;  /* 在这里修改值 */
+  min-height: 100vh;
+}
+
+
+/* ----------------------------------------------------------------
+   HEADER — 页眉
+   目标：标题和副标题上下堆叠，文字在页眉的左侧。
+
+   下面有两个值需要更新，
+   你能找出是哪两个吗？
+---------------------------------------------------------------- */
+
+.header {
+  background-color: #1a1a2e;
+  color: white;
+  display: flex;
+  padding: 20px 24px;
+  flex-direction: row;          /* 把这个值改为 column */
+  gap: 4px;
+  justify-content: flex-end;    /* 把这个值改为 flex-start */
+}
+
+.header-title {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.header-tagline {
+  color: #9FE1CB;
+  font-size: 13px;
+}
+
+
+/* ----------------------------------------------------------------
+   NAV — 导航栏
+   目标：链接并排显示，每个链接周围有均匀间距。
+
+   下面有一个属性使用了错误的值——
+   你能找出是哪一个吗？
+
+   另一个属性控制内容从左到右的间距分布。
+---------------------------------------------------------------- */
+
+.nav {
+  background-color: #0F6E56;
+  display: flex;
+  flex-direction: column;            /* 把这个改为 row */
+  /* justify-content: space-around; <- 删除这行两侧的注释符号来启用它 */
+  padding: 10px 24px;
+  gap: 20px;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-size: 14px;
+  color: white;
+}
+
+
+/* ----------------------------------------------------------------
+   HERO — 横幅区
+   目标：标题和文字并排显示。
+
+   现在内容是上下堆叠并且居中的。
+   你需要修改下面的两个值。
+   删除某些属性可能也会有帮助。
+---------------------------------------------------------------- */
+
+.hero {
+  background-color: #2c2c3e;
+  padding: 20px 24px;
+  display: flex;
+  gap: 10px;
+  color: white;
+  flex-direction: column;   /* 删除这行，或者把值改为 row */
+  align-items: center;      /* 删除这行，或者更新这个值 */
+}
+
+.hero-title {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.hero-text {
+  color: #AFA9EC;
+  font-size: 13px;
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+
+/* ----------------------------------------------------------------
+   MAIN — 主内容区
+   目标：侧边栏和图片并排显示。
+
+   这个规则缺少两个属性：
+
+   1. 哪个属性能把这个容器变成弹性盒子容器？
+
+   2. 哪个属性能改变元素的排列方向？
+---------------------------------------------------------------- */
+
+.main {
+  /* 1. 在这里添加 display: flex; 来开启弹性盒子 */
+  flex-direction: /* 2. 在这里添加值 */;
+  gap: 16px;
+  padding: 20px;
+  background-color: #f1efe8;
+}
+
+
+/* ----------------------------------------------------------------
+   SIDEBAR — 侧边栏
+   目标：所有照片信息从上到下堆叠。
+
+   你需要使用上一个挑战中用过的同一个属性，
+   但换一个不同的值来让元素堆叠。
+---------------------------------------------------------------- */
+
+.sidebar {
+  background-color: white;
+  border-radius: 6px;
+  padding: 16px;
+  width: 180px;
+  flex-shrink: 0;
+  border: 0.5px solid #D3D1C7;
+  display: flex;
+  flex-direction: row;   /* 更新这个值 */
+  gap: 10px;
+}
+
+.sidebar-heading {
+  color: #1a1a2e;
+  font-size: 13px;
+  font-weight: 500;
+  border-bottom: 0.5px solid #D3D1C7;
+  padding-bottom: 8px;
+}
+
+.sidebar-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-label {
+  color: #1a1a2e;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.detail-value {
+  color: #5F5E5A;
+  font-size: 11px;
+}
+
+.sidebar-tag {
+  background-color: #EEEDFE;
+  color: #534AB7;
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 12px;
+  text-align: center;
+}
+
+
+/* ----------------------------------------------------------------
+   IMAGES — 图片区
+   目标：两张照片上下堆叠。
+
+   你可以修改下面哪个值，
+   让元素从左右排列变成上下排列？
+---------------------------------------------------------------- */
+
+.images {
+  display: flex;
+  flex: 1;
+  flex-direction: row;   /* 把这个从 row 改为 column */
+  gap: 12px;
+}
+
+
+/* ----------------------------------------------------------------
+   PHOTO — 照片
+   目标：照片均等填充剩余空间。
+
+   flex 属性已经在这里了——只是值不对。
+   把它从 0 改为 1，看看会发生什么。
+---------------------------------------------------------------- */
+
+.photo {
+  background-color: #D3D1C7;
+  border-radius: 6px;
+  padding: 40px 20px;
+  font-size: 13px;
+  color: #5F5E5A;
+  text-align: center;
+  flex: 0;   /* 把这个从 0 改为 1 */
+}
+
+
+/* ----------------------------------------------------------------
+   FOOTER — 页脚
+   目标：链接并排显示，在页脚的左侧。
+
+   看看设计稿——内容应该在左侧，
+   但现在它是居中的。修改或删除下面的值。
+---------------------------------------------------------------- */
+
+.footer {
+  background-color: #1a1a2e;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: center;   /* 在这里进行修改 */
+  gap: 20px;
+}
+
+.footer-text {
+  color: #9FE1CB;
+  font-size: 12px;
+}
+
+.footer-link {
+  color: #AFA9EC;
+  font-size: 12px;
+}
+
+
+/* ----------------------------------------------------------------
+   加分目标 — 响应式字体大小
+
+   现在所有字体大小都使用 px（像素），这是一个固定单位。
+   把它们改为使用 rem——这样字体就能响应
+   用户的浏览器设置。
+
+   参考：16px 大约等于 1rem
+   试试：13px → 0.85rem | 14px → 0.9rem | 18px → 1.125rem
+
+   刷新页面查看变化。
+---------------------------------------------------------------- */
